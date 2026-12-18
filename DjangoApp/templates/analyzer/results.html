@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeAI | Analysis Results</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --dark: #211A35;
+            --purple: #7654D6;
+            --purple-light: #EAE3FC;
+            --green: #159B78;
+            --cream: #F5F0E8;
+            --text: #423B50;
+            --muted: #81798E;
+            --white: #FFFFFF;
+            --orange-light: #FFF0DF;
+            --orange: #C66A25;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            font-family: Arial, sans-serif;
+            color: var(--text);
+        }
+
+        /* Navbar */
+        .navbar {
+            background: var(--dark);
+            padding: 16px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 25px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        .brand-highlight {
+            color: #BBA7F7;
+        }
+
+        .navbar-text {
+            color: #D8D0E8;
+            font-size: 14px;
+        }
+
+        /* Page heading */
+        .page-heading {
+            text-align: center;
+            padding: 48px 10px 30px;
+        }
+
+        .page-heading h1 {
+            color: var(--dark);
+            font-weight: 750;
+            font-size: 34px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+        }
+
+        .success-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: #DDF4EB;
+            color: var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin: 0 auto 18px;
+        }
+
+        .file-label {
+            display: inline-block;
+            background: var(--purple-light);
+            color: var(--purple);
+            padding: 9px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            margin-top: 8px;
+            word-break: break-word;
+        }
+
+        /* Result cards */
+        .result-card {
+            background: var(--white);
+            padding: 28px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+            border: 1px solid #EEE8F5;
+            box-shadow: 0 5px 20px rgba(33, 26, 53, 0.045);
+        }
+
+        .section-title {
+            color: var(--dark);
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .section-icon {
+            color: var(--purple);
+            margin-right: 8px;
+        }
+
+        /* Predicted category */
+        .category-box {
+            background: linear-gradient(135deg, #F0EAFE, #F8F5FF);
+            border: 1px solid #E2D8FA;
+            padding: 25px;
+            border-radius: 13px;
+            text-align: center;
+        }
+
+        .category-label {
+            color: var(--muted);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .category-name {
+            color: var(--purple);
+            font-size: 29px;
+            font-weight: 750;
+            margin-top: 8px;
+            margin-bottom: 0;
+            overflow-wrap: anywhere;
+        }
+
+        /* Skill badges */
+        .skill {
+            display: inline-block;
+            background: var(--purple-light);
+            color: #6242B8;
+            padding: 8px 14px;
+            margin: 5px 5px 5px 0;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .missing {
+            background: var(--orange-light);
+            color: var(--orange);
+        }
+
+        .success-skill {
+            background: #DDF4EB;
+            color: #117A60;
+        }
+
+        /* Job cards */
+        .job-card {
+            border: 1px solid #E9E3F0;
+            padding: 23px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            background: #FFFEFF;
+            transition: 0.25s ease;
+        }
+
+        .job-card:hover {
+            border-color: #C8B8F1;
+            box-shadow: 0 5px 16px rgba(118, 84, 214, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .job-title {
+            color: var(--dark);
+            font-size: 19px;
+            font-weight: 700;
+            overflow-wrap: anywhere;
+        }
+
+        .job-category {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .score {
+            color: var(--green);
+            font-size: 25px;
+            font-weight: 750;
+            white-space: nowrap;
+        }
+
+        .score-label {
+            color: var(--muted);
+            font-size: 11px;
+            text-align: right;
+        }
+
+        .match-progress {
+            height: 7px;
+            background: #EDE8F2;
+            border-radius: 20px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .match-progress .progress-bar {
+            background: var(--green);
+            border-radius: 20px;
+        }
+
+        .skill-heading {
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        .no-data {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        /* Buttons */
+        .btn-back {
+            background: var(--green);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 9px;
+            font-weight: 600;
+            transition: 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-back:hover {
+            background: #107D62;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .btn-dashboard {
+            color: var(--purple);
+            border: 1px solid var(--purple);
+            padding: 11px 22px;
+            border-radius: 9px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: 0.2s;
+        }
+
+        .btn-dashboard:hover {
+            background: var(--purple-light);
+            color: var(--purple);
+        }
+
+        /* Note */
+        .info-note {
+            background: #F2EFF8;
+            border-left: 4px solid var(--purple);
+            padding: 15px 18px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-top: 18px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #C8C0D7;
+            text-align: center;
+            padding: 22px 10px;
+            margin-top: 35px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 576px) {
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .result-card {
+                padding: 20px;
+            }
+
+            .category-name {
+                font-size: 23px;
+            }
+
+            .job-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            Resume<span class="brand-highlight">AI</span>
+        </a>
+
+        <span class="navbar-text d-none d-sm-inline">
+            <i class="bi bi-stars me-1"></i>
+            AI-Powered Resume Analysis
+        </span>
+    </div>
+</nav>
+
+
+<div class="container">
+
+    <!-- Page heading -->
+    <div class="page-heading">
+
+        <div class="success-icon">
+            <i class="bi bi-check-lg"></i>
+        </div>
+
+        <h1>Resume Analysis Results</h1>
+
+        <p class="mt-2">
+            Your resume has been successfully analyzed.
+            Here is your personalized report.
+        </p>
+
+        <div class="file-label">
+            <i class="bi bi-file-earmark-check me-2"></i>
+            {{ file_name }}
+        </div>
+
+    </div>
+
+
+    <!-- Predicted category -->
+    <div class="result-card">
+
+        <h4 class="section-title">
+            <i class="bi bi-briefcase section-icon"></i>
+            Predicted Job Category
+        </h4>
+
+        <div class="category-box">
+
+            <div class="category-label">
+                Best Matching Category
+            </div>
+
+            <h2 class="category-name">
+                {{ result.predicted_category }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <!-- Extracted skills -->
+    <div class="result-card">
+
+        <h4 class="section-title">
+            <i class="bi bi-lightning-charge section-icon"></i>
+            Skills Detected in Your Resume
+        </h4>
+
+        {% if result.resume_skills %}
+
+            <div>
+                {% for skill in result.resume_skills %}
+                    <span class="skill">
+                        <i class="bi bi-check2 me-1"></i>
+                        {{ skill }}
+                    </span>
+                {% endfor %}
+            </div>
+
+        {% else %}
+
+            <p class="no-data">
+                <i class="bi bi-info-circle me-1"></i>
+                No known skills were detected in your resume.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Job recommendations -->
+    <div class="result-card">
+
+        <h4 class="section-title">
+            <i class="bi bi-stars section-icon"></i>
+            Top 5 Job Recommendations
+        </h4>
+
+        {% for job in result.recommendations %}
+
+            <div class="job-card">
+
+                <!-- Job title and match score -->
+                <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+
+                    <div>
+                        <h5 class="job-title">
+                            <i class="bi bi-building me-2"></i>
+                            {{ job.job_title }}
+                        </h5>
+
+                        <p class="job-category mb-0">
+                            <i class="bi bi-tag me-1"></i>
+                            Category: {{ job.category }}
+                        </p>
+                    </div>
+
+                    <div>
+                        <div class="score">
+                            {{ job.match_score }}%
+                        </div>
+
+                        <div class="score-label">
+                            MATCH SCORE
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Match progress -->
+                <div class="match-progress">
+                    <div class="progress-bar"
+                         role="progressbar"
+                         style="width: {{ job.match_score }}%;"
+                         aria-valuenow="{{ job.match_score }}"
+                         aria-valuemin="0"
+                         aria-valuemax="100">
+                    </div>
+                </div>
+
+
+                <!-- Required skills -->
+                <h6 class="skill-heading">
+                    <i class="bi bi-check-circle-fill text-success me-1"></i>
+                    Required Skills
+                </h6>
+
+                {% for skill in job.required_skills %}
+
+                    <span class="skill">
+                        {{ skill }}
+                    </span>
+
+                {% empty %}
+
+                    <p class="no-data">No skills listed.</p>
+
+                {% endfor %}
+
+
+                <!-- Missing skills -->
+                <h6 class="skill-heading">
+                    <i class="bi bi-exclamation-circle-fill me-1"
+                       style="color: var(--orange);"></i>
+                    Skills to Improve
+                </h6>
+
+                {% for skill in job.missing_skills %}
+
+                    <span class="skill missing">
+                        <i class="bi bi-plus-circle me-1"></i>
+                        {{ skill }}
+                    </span>
+
+                {% empty %}
+
+                    <span class="skill success-skill">
+                        <i class="bi bi-check-circle me-1"></i>
+                        No missing skills detected
+                    </span>
+
+                {% endfor %}
+
+            </div>
+
+        {% empty %}
+
+            <div class="text-center py-4">
+                <i class="bi bi-search"
+                   style="font-size: 35px; color: var(--muted);"></i>
+
+                <p class="no-data mt-3">
+                    No job recommendations found.
+                </p>
+            </div>
+
+        {% endfor %}
+
+
+        <!-- Important note -->
+        <div class="info-note">
+            <i class="bi bi-info-circle-fill me-2"></i>
+
+            <strong>Note:</strong>
+            Match scores represent text similarity between your resume
+            and the job descriptions. They are not hiring probabilities
+            or guarantees of employment.
+        </div>
+
+    </div>
+
+
+    <!-- Action buttons -->
+    <div class="text-center mb-5">
+
+        <a href="{% url 'home' %}" class="btn-back me-2 mb-2">
+            <i class="bi bi-arrow-repeat me-2"></i>
+            Analyze Another Resume
+        </a>
+
+        <a href="{% url 'dashboard' %}" class="btn-dashboard mb-2">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Go to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <p class="mb-0">
+            © 2026 ResumeAI | Intelligent Resume Screening and Job Recommendation System
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

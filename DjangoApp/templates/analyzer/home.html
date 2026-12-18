@@ -1,0 +1,813 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ResumeAI | Intelligent Career Assistant</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --dark: #211A35;
+            --purple: #7654D6;
+            --purple-light: #EAE3FC;
+            --green: #159B78;
+            --cream: #F5F0E8;
+            --white: #FFFFFF;
+            --text: #423B50;
+            --muted: #81798E;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--cream);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--dark);
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--dark);
+            padding: 17px 0;
+        }
+
+        .navbar-brand {
+            color: white;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .navbar-brand:hover {
+            color: #C9B9FF;
+        }
+
+        .brand-icon {
+            color: #A88CF7;
+            margin-right: 7px;
+        }
+
+        .nav-btn {
+            border: 1px solid #A88CF7;
+            color: white;
+            border-radius: 8px;
+            padding: 8px 17px;
+        }
+
+        .nav-btn:hover {
+            background: var(--purple);
+            color: white;
+        }
+
+        .register-btn {
+            background: var(--green);
+            color: white;
+            border-radius: 8px;
+            padding: 8px 17px;
+            border: none;
+        }
+
+        .register-btn:hover {
+            background: #107B60;
+            color: white;
+        }
+
+        /* HERO */
+
+        .hero {
+            padding: 85px 15px 100px;
+            background:
+                radial-gradient(circle at 85% 20%, #DCD0F7 0, transparent 30%),
+                linear-gradient(135deg, #F5F0E8, #F0EAFB);
+            text-align: center;
+        }
+
+        .hero-label {
+            display: inline-block;
+            background: var(--purple-light);
+            color: #6344B7;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 23px;
+        }
+
+        .hero h1 {
+            font-size: clamp(35px, 5vw, 57px);
+            font-weight: 800;
+            line-height: 1.18;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            color: var(--purple);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 700px;
+            margin: 22px auto;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-tag {
+            color: var(--green);
+            font-weight: 700;
+        }
+
+        /* UPLOAD CARD */
+
+        .upload-card {
+            max-width: 720px;
+            margin: -40px auto 75px;
+            background: white;
+            padding: 38px;
+            border-radius: 22px;
+            box-shadow: 0 15px 45px rgba(33,26,53,0.10);
+            position: relative;
+            border: 1px solid #EAE3FC;
+        }
+
+        .upload-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: var(--purple-light);
+            color: var(--purple);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+            margin: auto;
+        }
+
+        .upload-area {
+            background: #FAF8FE;
+            border: 2px dashed #B9A5EC;
+            padding: 35px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: var(--green);
+            background: #F1FAF6;
+        }
+
+        .upload-area input {
+            max-width: 100%;
+        }
+
+        .btn-analyze {
+            background: var(--green);
+            color: white;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .btn-analyze:hover {
+            background: #107B60;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .file-info {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* FEATURES */
+
+        .feature-section {
+            background: white;
+            padding: 75px 15px;
+        }
+
+        .section-label {
+            color: var(--green);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading {
+            font-size: 34px;
+            font-weight: 800;
+            margin-top: 10px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            margin: 15px auto 45px;
+            max-width: 650px;
+        }
+
+        .feature-card {
+            height: 100%;
+            padding: 30px;
+            border-radius: 17px;
+            background: #F9F7FD;
+            border: 1px solid #EEE8FA;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 30px rgba(33,26,53,0.08);
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 20px;
+        }
+
+        .purple-bg {
+            background: #EAE3FC;
+            color: var(--purple);
+        }
+
+        .green-bg {
+            background: #DDF5EA;
+            color: var(--green);
+        }
+
+        .feature-card h5 {
+            font-weight: 750;
+        }
+
+        .feature-card p {
+            color: var(--muted);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        /* HOW IT WORKS */
+
+        .steps-section {
+            padding: 80px 15px;
+            background: var(--cream);
+        }
+
+        .step-card {
+            text-align: center;
+            padding: 25px;
+        }
+
+        .step-number {
+            width: 58px;
+            height: 58px;
+            margin: auto auto 20px;
+            border-radius: 18px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .step-card h5 {
+            font-weight: 750;
+        }
+
+        .step-card p {
+            color: var(--muted);
+        }
+
+        /* CTA */
+
+        .cta-section {
+            padding: 65px 15px;
+            background: var(--dark);
+            text-align: center;
+            color: white;
+        }
+
+        .cta-section h2 {
+            font-weight: 800;
+        }
+
+        .cta-section p {
+            color: #C6BFD5;
+        }
+
+        .cta-btn {
+            background: var(--green);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 9px;
+            border: none;
+            font-weight: 700;
+        }
+
+        .cta-btn:hover {
+            background: #107B60;
+            color: white;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #191326;
+            color: #BDB5CC;
+            padding: 30px 15px;
+            text-align: center;
+        }
+
+        footer h5 {
+            color: white;
+            font-weight: 800;
+        }
+
+        @media(max-width: 576px) {
+
+            .hero {
+                padding: 65px 15px 80px;
+            }
+
+            .hero h1 {
+                letter-spacing: -1px;
+            }
+
+            .upload-card {
+                padding: 25px 18px;
+                margin-left: 12px;
+                margin-right: 12px;
+            }
+
+            .section-heading {
+                font-size: 27px;
+            }
+
+            .navbar-brand {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="bi bi-file-earmark-person brand-icon"></i>
+            ResumeAI
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+
+            {% if user.is_authenticated %}
+
+                <span class="text-white me-2 d-none d-sm-inline">
+                    <i class="bi bi-person-circle"></i>
+                    {{ user.username }}
+                </span>
+
+                <a href="{% url 'dashboard' %}"
+                   class="btn nav-btn btn-sm">
+                    Dashboard
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}"
+                   class="btn nav-btn btn-sm">
+                    Login
+                </a>
+
+                <a href="{% url 'register' %}"
+                   class="btn register-btn btn-sm">
+                    Register
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-label">
+            <i class="bi bi-stars"></i>
+            SMARTER CAREER. SMARTER FUTURE.
+        </div>
+
+        <h1>
+            Your Resume Deserves
+            <br>
+            <span>Intelligent Analysis.</span>
+        </h1>
+
+        <p>
+            Unlock your career potential with artificial intelligence.
+            Discover your skills, predict your professional category,
+            identify skill gaps and explore matching job opportunities.
+        </p>
+
+        <div class="hero-tag">
+            <i class="bi bi-check-circle-fill"></i>
+            AI Resume Screening
+            <span class="mx-2">•</span>
+            <i class="bi bi-check-circle-fill"></i>
+            Smart Job Matching
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- UPLOAD SECTION -->
+
+<div class="container">
+
+    <div class="upload-card">
+
+        <div class="upload-icon">
+            <i class="bi bi-cloud-arrow-up"></i>
+        </div>
+
+        <h3 class="text-center fw-bold mt-4">
+            Analyze Your Resume
+        </h3>
+
+        <p class="text-center text-muted mb-4">
+            Upload your resume and get intelligent career insights.
+        </p>
+
+        {% if error %}
+            <div class="alert alert-danger">
+                <i class="bi bi-exclamation-circle"></i>
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST"
+              action="{% url 'analyze_resume' %}"
+              enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="upload-area mb-4">
+
+                <i class="bi bi-file-earmark-pdf fs-1"
+                   style="color:#7654D6;"></i>
+
+                <h5 class="fw-bold mt-3">
+                    Choose Your Resume
+                </h5>
+
+                <p class="text-muted">
+                    Select a PDF or DOCX file from your device.
+                </p>
+
+                <input type="file"
+                       name="resume"
+                       id="resumeFile"
+                       class="form-control"
+                       accept=".pdf,.docx"
+                       required>
+
+                <p class="file-info mt-3 mb-0">
+                    Maximum file size: 5 MB
+                </p>
+
+                <p id="fileName"
+                   class="mt-2 mb-0 fw-semibold"
+                   style="color:#159B78;">
+                </p>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-analyze w-100">
+
+                <i class="bi bi-stars me-2"></i>
+                Analyze My Resume
+
+            </button>
+
+        </form>
+
+        <div class="text-center mt-3">
+            <small class="text-muted">
+                <i class="bi bi-shield-check"
+                   style="color:#159B78;"></i>
+                Your resume is processed for analysis.
+            </small>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FEATURES SECTION -->
+
+<section class="feature-section">
+
+    <div class="container">
+
+        <div class="text-center">
+
+            <div class="section-label">
+                WHAT WE OFFER
+            </div>
+
+            <h2 class="section-heading">
+                Intelligent Features for Your Career
+            </h2>
+
+            <p class="section-description">
+                Use AI and machine learning to understand your professional
+                profile and discover career opportunities.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon purple-bg">
+                        <i class="bi bi-robot"></i>
+                    </div>
+
+                    <h5>AI Resume Screening</h5>
+
+                    <p>
+                        Analyze resume content and extract
+                        important information using machine learning.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon green-bg">
+                        <i class="bi bi-diagram-3"></i>
+                    </div>
+
+                    <h5>Job Classification</h5>
+
+                    <p>
+                        Predict suitable professional categories
+                        based on your resume information.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon purple-bg">
+                        <i class="bi bi-briefcase"></i>
+                    </div>
+
+                    <h5>Job Recommendations</h5>
+
+                    <p>
+                        Explore potential job opportunities
+                        based on your skills and professional profile.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6 col-lg-3">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon green-bg">
+                        <i class="bi bi-lightbulb"></i>
+                    </div>
+
+                    <h5>Skill Gap Analysis</h5>
+
+                    <p>
+                        Identify missing skills and discover
+                        areas where you can improve.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="steps-section">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <div class="section-label">
+                SIMPLE PROCESS
+            </div>
+
+            <h2 class="section-heading">
+                How ResumeAI Works
+            </h2>
+
+            <p class="section-description">
+                Three simple steps to discover your career potential.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number">01</div>
+
+                    <h5>Upload Your Resume</h5>
+
+                    <p>
+                        Upload your resume in PDF or DOCX format.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number"
+                         style="background:#7654D6;">
+                        02
+                    </div>
+
+                    <h5>AI-Powered Analysis</h5>
+
+                    <p>
+                        Our ML engine extracts skills and
+                        predicts your job category.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="step-card">
+
+                    <div class="step-number"
+                         style="background:#159B78;">
+                        03
+                    </div>
+
+                    <h5>Explore Opportunities</h5>
+
+                    <p>
+                        View job recommendations and
+                        identify missing skills.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CALL TO ACTION -->
+
+<section class="cta-section">
+
+    <div class="container">
+
+        <h2>Ready to Discover Your Career Potential?</h2>
+
+        <p class="mt-3 mb-4">
+            Start analyzing your resume and take the next step
+            towards your professional future.
+        </p>
+
+        <a href="#"
+           onclick="document.getElementById('resumeFile').focus(); return false;"
+           class="btn cta-btn">
+            Get Started
+            <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h5>
+        <i class="bi bi-file-earmark-person"></i>
+        ResumeAI
+    </h5>
+
+    <p class="mb-2">
+        Intelligent Resume Screening and Job Recommendation System
+    </p>
+
+    <small>
+        © 2026 ResumeAI. All Rights Reserved.
+    </small>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+<script>
+
+    const resumeInput = document.getElementById('resumeFile');
+    const fileName = document.getElementById('fileName');
+
+    resumeInput.addEventListener('change', function () {
+
+        if (this.files.length > 0) {
+
+            const file = this.files[0];
+
+            fileName.textContent = 'Selected: ' + file.name;
+
+        } else {
+
+            fileName.textContent = '';
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
